@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>داش بورد تحليل نقطة التعادل</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container my-4">
+  <div class="header">
+  <h2 class="text-center mb-3 pt-5">📊 داش بورد تحليل نقطة التعادل</h2>
+</div>
+  <!-- Tabs -->
+  <div class="d-flex justify-content-center gap-2 mb-4 flex-wrap mt-5">
+    <button class="tab-btn btn active btn-outline-primary" data-tab="inputs">✏️ المدخلات</button>
+    <button class="tab-btn btn btn-outline-primary" data-tab="analysis">📊 التحليل</button>
+    <button class="tab-btn btn btn-outline-primary" data-tab="kpis">📈 مؤشرات الأداء</button>
+  </div>
+
+  <div id="alertBox" class="alert alert-danger d-none text-center">
+    ⚠️ تنبيه: المصروفات أكبر من الإيرادات أو صافي الربح سلبي!
+  </div>
+
+  <!-- المدخلات -->
+  <div class="tab-content" id="inputs">
+    <div class="row g-3">
+      <!-- المصروفات -->
+      <div class="col-md-4">
+        <div class="card shadow p-3">
+          <h6>💰 المصروفات الثابتة</h6>
+          <div id="expenses-list"></div>
+          <button class="btn btn-success w-100 mt-2" id="add-expense-btn">➕ إضافة بند مصروف جديد</button>
+        </div>
+      </div>
+
+      <!-- الإيرادات -->
+      <div class="col-md-4">
+        <div class="card shadow p-3">
+          <h6>💵 الإيرادات</h6>
+          <div id="revenues-list"></div>
+          <button class="btn btn-success w-100 mt-2" id="add-revenue-btn">➕ إضافة بند إيراد جديد</button>
+        </div>
+      </div>
+
+      <!-- معلومات الصيدلية -->
+      <div class="col-md-4">
+        <div class="card shadow p-3">
+          <h6>🏥 معلومات الصيدلية</h6>
+          <select id="pharmacy-select" class="form-select mb-2">
+            <option value="" disabled selected>اختر صيدلية</option>
+            <option value="1">صيدلية النهضة - فرع12</option>
+            <option value="2">صيدلية مجمع لنا الطبي - فرع11</option>
+            <option value="3">صيدلية السدحان - فرع 15</option>
+            <option value="4">صيدلية شونة - جابر - فرع 13</option>
+            <option value="5">صيدلية الجمعية - فرع 16</option>
+            <option value="6">صيدلية درايف ثرو - فرع 17</option>
+            <option value="7">صيدلية التخصصي - فرع 21</option>
+            <option value="8">صيدلية الريان</option>
+            <option value="9">صيدلية النهضة 2</option>
+            <option value="10">صيدلية عيادات لنا التجميلية</option>
+            <option value="11">صيدلية المهدية - فرع 31</option>
+            <option value="12">صيدلية لنا طويق1 جوار العثيم - فرع 32</option>
+            <option value="13">صيدلية وادي لبن ش الطائف -33</option>
+            <option value="14">صيدلية لنا طويق - حي نمار فرع 34</option>
+            <option value="15">صيدلية لنا مجمع لولو - فرع 35</option>
+          </select>
+
+          <button class="btn btn-info w-100" id="all-pharmacies-btn">📋 جميع الصيدليات</button>
+        </div>
+      </div>
+
+      <div class="col-12 text-center mt-3 d-flex justify-content-center gap-3">
+        <button class="btn btn-success px-4" id="confirm-btn">✅ تأكيد</button>
+        <button class="btn btn-danger px-4" id="reset-btn">✏️ تعديل / مسح البيانات</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- التحليل -->
+  <div class="tab-content d-none" id="analysis">
+    <div class="text-start mb-3">
+      <button class="btn btn-outline-secondary" id="back-to-inputs-btn">⬅️ الرجوع للمدخلات</button>
+    </div>
+    <div class="row g-3 text-center">
+      <div class="col-md-3"><div class="card shadow"><div class="card-body"><h6>الإيرادات</h6><h4 id="revenue">0 ريال</h4></div></div></div>
+      <div class="col-md-3"><div class="card shadow"><div class="card-body"><h6>المصروفات</h6><h4 id="expenses">0 ريال</h4></div></div></div>
+      <div class="col-md-3"><div class="card shadow"><div class="card-body"><h6>صافي الربح</h6><h4 id="profit">0 ريال</h4></div></div></div>
+      <div class="col-md-3"><div class="card shadow"><div class="card-body"><h6>نقطة التعادل</h6><h4 id="break-even">0 ريال</h4></div></div></div>
+    </div>
+
+    <div class="row g-3 mt-4">
+      <div class="col-md-6"><div class="card shadow p-3"><canvas id="barChart"></canvas></div></div>
+      <div class="col-md-6"><div class="card shadow p-3"><canvas id="pieChart"></canvas></div></div>
+    </div>
+  </div>
+
+  <!-- KPIs -->
+  <div class="tab-content d-none" id="kpis">
+    <h3 class="text-center mb-3">📈 مؤشرات الأداء</h3>
+    <div class="row g-3 text-center">
+      <div class="col-md-3"><div class="card shadow p-3"><h6>هامش الربح</h6><h4 id="profit-margin">0%</h4></div></div>
+      <div class="col-md-3"><div class="card shadow p-3"><h6>نسبة المصروفات للإيرادات</h6><h4 id="expense-ratio">0%</h4></div></div>
+      <div class="col-md-3"><div class="card shadow p-3"><h6>نسبة الإيرادات المتكررة</h6><h4 id="recurring-revenue">0%</h4></div></div>
+      <div class="col-md-3"><div class="card shadow p-3"><h6>نسبة نمو الإيرادات</h6><h4 id="revenue-growth">0%</h4></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- مودال جميع الصيدليات -->
+<div class="modal fade" id="allPharmaciesModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">بيانات جميع الصيدليات</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <input type="text" id="searchPharmacy" class="form-control mb-2" placeholder="ابحث عن صيدلية">
+        <table class="table table-bordered table-striped table-hover" id="all-pharmacies-table">
+          <thead>
+            <tr>
+              <th>الصيدلية</th>
+              <th>إجمالي الإيرادات</th>
+              <th>إجمالي المصروفات</th>
+              <th>صافي الربح</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-primary" id="printAllBtn">🖨️ طباعة</button>
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إغلاق</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="main.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</body>
+</html>

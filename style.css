@@ -1,0 +1,256 @@
+/*
+body {
+    background-color: #f8f9fa;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+.header{
+     /* مساحة إضافية داخل الهيدر */
+
+    /*text-align: center;
+   max-width:100%;
+    background-color: #70a9f9;
+    height:150px;
+    border-radius: 5px;
+}
+/* محتوى التابات */
+/*.tab-content {
+    padding: 20px;
+    margin-top: 20px;
+    border-radius: 12px;
+    background-color: #e7f1ff; /* أزرق فاتح لطيف */
+   /* box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+/*}
+
+/* بطاقات الإيرادات والمصروفات والربح */
+/*.tab-content .card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+/* أزرار التابات */
+/*.tab-btn.active {
+    background-color: #0d6efd;
+    color: white;
+    font-weight: bold;
+}
+
+.card {
+    border-radius: 12px;
+}
+
+.tab-btn.active {
+    background-color: #0d6efd !important;
+    color: white !important;
+}
+
+.tab-btn:hover {
+    background-color: #0b5ed7 !important;
+    color: white !important;
+}
+
+.input-group {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-bottom: 8px;
+}
+
+.input-label {
+    width: 40%;
+    font-weight: 600;
+}
+
+.input-group input {
+    flex: 1;
+}
+
+#alertBox {
+    font-weight: 600;
+}
+
+table th, table td {
+    text-align: center;
+    vertical-align: middle;
+}
+
+.table thead {
+    background-color: #0d6efd;
+    color: white;
+}
+    /* ------------------------- إعدادات عامة ------------------------- */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f4f8fb;
+  color: #333;
+  line-height: 1.5;
+  margin: 0;
+  padding: 0;
+}
+
+/* مساحة فارغة قبل عنوان الصفحة */
+.header {
+  padding-top: 60px;
+  padding-bottom: 20px;
+  background: linear-gradient(90deg, #0d6efd, #3b82f6);
+  color: #fff;
+  border-bottom-left-radius: 15px;
+  border-bottom-right-radius: 15px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* عنوان الصفحة */
+.header h2 {
+  font-size: 2rem;
+  margin-bottom: 5px;
+}
+
+.header p {
+  font-size: 1rem;
+  opacity: 0.9;
+}
+
+/* ------------------------- التابات ------------------------- */
+.tab-btn {
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.tab-btn.active, .tab-btn:hover {
+  background-color: #0d6efd !important;
+  color: #fff !important;
+  border-color: #0d6efd !important;
+}
+
+/* ------------------------- الكروت ------------------------- */
+.card {
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  transition: transform 0.2s, box-shadow 0.2s;
+  height: 200px;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+}
+
+.card h6 {
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: #0d6efd;
+}
+
+.card h4 {
+  font-weight: 700;
+  font-size: 1.5rem;
+  color: #333;
+}
+
+/* ------------------------- أزرار ------------------------- */
+.btn {
+  border-radius: 8px;
+  font-weight: 500;
+}
+
+.btn-success {
+  background-color: #198754;
+  border-color: #198754;
+}
+
+.btn-success:hover {
+  background-color: #16a148;
+  border-color: #16a148;
+}
+
+.btn-danger {
+  background-color: #dc3545;
+  border-color: #dc3545;
+}
+
+.btn-danger:hover {
+  background-color: #c82333;
+  border-color: #c82333;
+}
+
+.btn-info {
+  background-color: #0dcaf0;
+  border-color: #0dcaf0;
+  color: #fff;
+}
+
+.btn-info:hover {
+  background-color: #31d2f2;
+  border-color: #31d2f2;
+  color: #fff;
+}
+
+/* ------------------------- المدخلات ------------------------- */
+.input-group .input-label {
+  min-width: 120px;
+  font-weight: 500;
+}
+
+/* ------------------------- الرسوم البيانية ------------------------- */
+#barChart, #pieChart {
+  height: 300px !important;
+}
+
+/* ------------------------- جدول جميع الصيدليات ------------------------- */
+#all-pharmacies-table th {
+  background-color: #0d6efd;
+  color: #fff;
+  text-align: center;
+}
+
+#all-pharmacies-table td {
+  text-align: center;
+}
+
+#all-pharmacies-table tbody tr:hover {
+  background-color: rgba(13,110,253,0.1);
+}
+
+/* ------------------------- التنبيه ------------------------- */
+#alertBox {
+  font-weight: 600;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
+/* ------------------------- KPIs ------------------------- */
+#kpis .card h6 {
+  color: #0d6efd;
+}
+
+/* ------------------------- Responsive ------------------------- */
+@media (max-width: 768px) {
+  .tab-btn {
+    flex: 1 1 100%;
+  }
+  .card {
+    margin-bottom: 15px;
+  }
+}
+/* ضبط مودال جميع الصيدليات */
+#allPharmaciesModal .modal-header {
+  display: flex;
+  justify-content: space-between; /* العنوان على اليسار والزر على اليمين */
+  align-items: center;
+}
+
+#allPharmaciesModal .modal-title {
+  margin: 0;
+  font-weight: 600;
+  color: #0d6efd; /* لون العنوان أزرق */
+}
+
+#allPharmaciesModal .btn-close {
+  margin: 0;
+  border: none;
+}
+#allPharmaciesModal .modal-body {
+  max-height: 60vh; /* أقصى ارتفاع 60% من ارتفاع الشاشة */
+  overflow-y: auto; /* يظهر شريط تمرير عمودي عند الحاجة */
+  padding-right: 0; /* لتجنب المسافة الزائدة عند scrollbar */
+}
